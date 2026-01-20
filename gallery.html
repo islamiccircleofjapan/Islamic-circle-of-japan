@@ -1,0 +1,209 @@
+<<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Gallery - Islamic Circle of Japan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5ef;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #3a5f41;
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+        nav {
+            background: #2f4f3a;
+            padding: 12px;
+            text-align: center;
+        }
+        nav a {
+            color: #f7f5ef;
+            margin: 0 18px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        nav a:hover {
+            color: #d9e8d0;
+        }
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+        h2 {
+            color: #3a5f41;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* Category Buttons */
+        .categories {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .categories button {
+            background: #3a5f41;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .categories button:hover {
+            background: #2f4f3a;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .item {
+            text-align: center;
+        }
+
+        .item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+
+        .caption {
+            margin-top: 8px;
+            color: #3a5f41;
+            font-weight: bold;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+        .lightbox img {
+            display: block;
+            margin: auto;
+            max-width: 80%;
+            border-radius: 12px;
+        }
+        .lightbox:target {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Photo Gallery</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="programs.html">Programs</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="donate.html">Donate</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="quran-classes.html">Qur'an Classes</a>
+    <a href="news.html">News</a> 
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section>
+    <h2>Moments from Our Community</h2>
+
+    <!-- Category Buttons -->
+    <div class="categories">
+        <button onclick="filterGallery('all')">All</button>
+        <button onclick="filterGallery('events')">Events</button>
+        <button onclick="filterGallery('classes')">Classes</button>
+        <button onclick="filterGallery('welfare')">Welfare</button>
+        <button onclick="filterGallery('youth')">Youth</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery">
+
+        <!-- EVENTS -->
+        <div class="item events">
+            <a href="#img1"><img src="images/photo1.jpg" alt="Community Event"></a>
+            <p class="caption">Community Event</p>
+        </div>
+        <div id="img1" class="lightbox">
+            <a href="#"><img src="images/photo1.jpg"></a>
+        </div>
+
+        <!-- CLASSES -->
+        <div class="item classes">
+            <a href="#img2"><img src="images/photo2.jpg" alt="Qur'an Class"></a>
+            <p class="caption">Qur'an Class</p>
+        </div>
+        <div id="img2" class="lightbox">
+            <a href="#"><img src="images/photo2.jpg"></a>
+        </div>
+
+        <!-- WELFARE -->
+        <div class="item welfare">
+            <a href="#img3"><img src="images/photo3.jpg" alt="Welfare Program"></a>
+            <p class="caption">Welfare Program</p>
+        </div>
+        <div id="img3" class="lightbox">
+            <a href="#"><img src="images/photo3.jpg"></a>
+        </div>
+
+        <!-- YOUTH -->
+        <div class="item youth">
+            <a href="#img4"><img src="images/photo4.jpg" alt="Youth Activity"></a>
+            <p class="caption">Youth Activity</p>
+        </div>
+        <div id="img4" class="lightbox">
+            <a href="#"><img src="images/photo4.jpg"></a>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+function filterGallery(category) {
+    let items = document.querySelectorAll('.item');
+    items.forEach(item => {
+        if (category === 'all') {
+            item.style.display = 'block';
+        } else {
+            item.style.display = item.classList.contains(category) ? 'block' : 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
